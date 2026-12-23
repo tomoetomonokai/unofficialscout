@@ -280,12 +280,8 @@ h2 {
 .spotlight-card {
   padding: 18px;
   border-radius: 22px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--secondary-soft) 60%, var(--gold-soft) 40%),
-    var(--surface-2)
-  );
-  border: 1px solid color-mix(in srgb, var(--border) 65%, var(--gold) 35%);
+  background-image: url(img/xmas.png);
+  background-size: cover;
   box-shadow: inset 0 1px 0 color-mix(in srgb, white 50%, transparent 50%);
 }
 
