@@ -20,7 +20,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=M+PLUS+Rounded+1c:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css" />
+
+  <link id="site-style" rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      const link = document.getElementById('site-style');
+      const NORMAL_CSS = 'style.css';
+      const NEWYEAR_CSS = 'stylen.css';
+
+      const START = new Date('2027-01-01T00:00:00+09:00').getTime();
+      const END = new Date('2027-01-04T00:00:00+09:00').getTime(); 
+
+      const MAX_DELAY = 2147483647;
+
+      function updateStyle() {
+        const now = Date.now();
+
+        if (now >= START && now < END) {
+          if (!link.getAttribute('href').endsWith(NEWYEAR_CSS)) {
+            link.href = NEWYEAR_CSS;
+          }
+          const msUntilEnd = END - now;
+          if (msUntilEnd <= MAX_DELAY) {
+            setTimeout(updateStyle, msUntilEnd);
+          }
+        } else {
+          if (!link.getAttribute('href').endsWith(NORMAL_CSS)) {
+            link.href = NORMAL_CSS;
+          }
+          // 年越しの瞬間に自動で切り替えるタイマーをセット
+          if (now < START) {
+            const msUntilStart = START - now;
+            if (msUntilStart <= MAX_DELAY) {
+              setTimeout(updateStyle, msUntilStart);
+            }
+          }
+        }
+      }
+
+      updateStyle();
+    })();
+  </script>
   <link rel="icon" href="https://tomoetomonokai.github.io/unofficialscout/assets/img/icon.ico">
 </head>
 <body>
